@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Modern Task Manager | To-Do List</title>
+    <!-- Modern font (Inter) from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main glassmorphism card -->
+        <main class="todo-card">
+            <header class="app-header">
+                <div class="header-top">
+                    <h1>
+                        <i class="fas fa-check-circle" style="color: var(--primary-color);"></i>
+                        Task Board
+                    </h1>
+                    <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light mode" title="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun"></i>
+                    </button>
+                </div>
+                <p class="app-subtitle">Organize your tasks easily</p>
+            </header>
+
+            <!-- Task input form -->
+            <section class="task-input-section" aria-label="Add new task">
+                <form id="todo-form" class="input-group">
+                    <div class="input-wrapper">
+                        <i class="fas fa-plus input-icon"></i>
+                        <input type="text" id="task-input" class="task-input" placeholder="Enter a new task..." autocomplete="off" aria-label="New task">
+                        <button type="button" id="voice-input-btn" class="voice-btn" aria-label="Voice input" title="Voice input">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Due date picker -->
+                    <div class="date-picker-wrapper">
+                        <i class="fas fa-calendar-alt date-icon"></i>
+                        <input type="date" id="task-due-date" class="task-date-input">
+                    </div>
+                    
+                    <!-- Category selector -->
+                    <select id="task-category" class="task-category-select">
+                        <option value="personal">👤 Personal</option>
+                        <option value="work">💼 Work</option>
+                        <option value="shopping">🛒 Shopping</option>
+                        <option value="health">🏥 Health</option>
+                        <option value="other">📌 Other</option>
+                    </select>
+                    
+                    <button type="submit" class="btn btn-primary" id="add-btn">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Add</span>
+                    </button>
+                </form>
+                <div id="input-error" class="error-message" role="alert"></div>
+            </section>
+
+            <!-- Control bar (filters and stats) -->
+            <section class="controls-section" aria-label="Task controls">
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">All <span class="count-badge" id="count-all">0</span></button>
+                    <button class="filter-btn" data-filter="active">Active <span class="count-badge" id="count-active">0</span></button>
+                    <button class="filter-btn" data-filter="completed">Completed <span class="count-badge" id="count-completed">0</span></button>
+                    
+                    <!-- Sort dropdown -->
+                    <select id="sort-select" class="sort-select" aria-label="Sort tasks">
+                        <option value="default">Default order</option>
+                        <option value="dueDateAsc">Due date (closest)</option>
+                        <option value="dueDateDesc">Due date (farthest)</option>
+                        <option value="alphabetical">Alphabetical</option>
+                    </select>
+                </div>
+                <div class="action-buttons">
+                    <button id="clear-completed-btn" class="btn btn-secondary" title="Clear all completed tasks">
+                        <i class="fas fa-trash-alt"></i>
+                        <span>Clear completed</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Task list area -->
+            <section class="tasks-section" aria-label="Task list">
+                <ul id="todo-list" class="todo-list" role="list">
+                    <!-- Dynamic content rendered by JavaScript -->
+                </ul>
+                <div id="empty-state" class="empty-state">
+                    <i class="fas fa-clipboard-list empty-icon"></i>
+                    <p>No tasks yet. Add a new task!</p>
+                </div>
+            </section>
+
+            <!-- Footer with stats -->
+            <footer class="app-footer">
+                <div class="stats">
+                    <span id="items-left" class="items-left">0 tasks remaining</span>
+                </div>
+                <div class="info">
+                    <i class="far fa-save"></i> Auto-saved
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
