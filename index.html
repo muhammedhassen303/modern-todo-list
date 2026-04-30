@@ -67,6 +67,12 @@
 
             <!-- Control bar (filters and stats) -->
             <section class="controls-section" aria-label="Task controls">
+         <!-- Search bar -->
+<div class="search-container">
+    <i class="fas fa-search search-icon"></i>
+    <input type="text" id="search-input" class="search-input" placeholder="Search tasks..." autocomplete="off">
+</div>
+
                 <div class="filters">
                     <button class="filter-btn active" data-filter="all">All <span class="count-badge" id="count-all">0</span></button>
                     <button class="filter-btn" data-filter="active">Active <span class="count-badge" id="count-active">0</span></button>

@@ -4,6 +4,7 @@
 let tasks = [];
 let currentFilter = 'all';
 let currentSort = 'default';
+let searchQuery = '';  
 let recognition = null;
 let isRecording = false;
 let dragSourceElement = null;
@@ -90,6 +91,13 @@ const getFilteredTasks = () => {
         default:
             filtered = tasks;
     }
+    
+    // Apply search query (case‑insensitive)
+    if (searchQuery.trim() !== '') {
+        const query = searchQuery.trim().toLowerCase();
+        filtered = filtered.filter(task => task.text.toLowerCase().includes(query));
+    }
+    
     return sortTasks(filtered);
 };
 
@@ -559,6 +567,15 @@ const initEventListeners = () => {
     darkModeMediaQuery.addEventListener('change', (e) => {
         if (!localStorage.getItem('todoAppTheme')) setTheme(e.matches ? 'dark' : 'light');
     });
+
+   const searchInput = document.getElementById('search-input');
+if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderTasks();
+        updateStatsAndUI();
+    });
+} 
 };
 
 // ==================== App Initialization ====================

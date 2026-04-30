@@ -10,6 +10,7 @@ A highly modern, interactive, and feature-rich task management web application. 
 - **🏷️ Categories** – Organize tasks by categories (Personal, Work, Shopping, Health, Other).
 - **📅 Due Dates** – Set deadlines for each task and see the remaining time (Today, Soon, Overdue).
 - **🔍 Filter & Sort** – Filter tasks by All, Active, or Completed; sort by date or alphabetically.
+- **🔎 Real‑time Search** – Search tasks instantly by keyword; works alongside filters and sorting.
 - **↔️ Drag & Drop** – Easily reorder tasks by dragging and dropping.
 - **🎤 Voice to Text** – Add tasks using voice input via the Web Speech API.
 - **🌓 Dark / Light Mode** – Automatically follows system preference, with manual toggle option.
